@@ -1,0 +1,22 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: urp
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: urp
+  template:
+    metadata:
+      labels:
+        app: urp
+    spec:
+      containers:
+        - name: urp
+          image: registry.example.com/urp:1.2.3
+          ports:
+            - containerPort: 8080
+          env:
+            - name: STAGE
+              value: default

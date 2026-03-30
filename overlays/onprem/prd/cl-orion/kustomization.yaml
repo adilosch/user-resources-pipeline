@@ -1,0 +1,19 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+namespace: urp-prd
+resources:
+  - ../../../../apps/urp/base
+  - ../../../../apps/preflightcheck/base
+  - ../../../../apps/preflightcheckservice/base
+  - ../../../../apps/service/base
+  - ../../../../apps/argocd/base
+  - ../../../../apps/argoworkflows/base
+labels:
+  - includeSelectors: true
+    includeTemplates: true
+    pairs:
+      platform: onprem
+      stage: prd
+      cluster: cl-orion
+patches:
+  - path: patch-urp-stage.yaml

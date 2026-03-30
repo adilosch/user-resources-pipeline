@@ -1,0 +1,7 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: argocd-platform-settings
+data:
+  accounts.platform: apiKey
+  application.instanceLabelKey: argocd.argoproj.io/instance

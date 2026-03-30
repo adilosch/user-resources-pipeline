@@ -1,0 +1,15 @@
+apiVersion: argoproj.io/v1alpha1
+kind: WorkflowTemplate
+metadata:
+  name: urp-preflight-template
+spec:
+  entrypoint: preflight
+  templates:
+    - name: preflight
+      container:
+        image: registry.example.com/preflightcheck:1.2.3
+        command:
+          - /bin/sh
+          - -c
+        args:
+          - echo running preflight workflow
