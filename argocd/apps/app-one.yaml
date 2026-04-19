@@ -8,7 +8,7 @@ metadata:
 spec:
   project: default
   source:
-    repoURL: https://bitbucket.myorg.de/scm/platform/user-resources-pipeline.git
+    repoURL: https://github.com/adilosch/user-resources-pipeline.git
     targetRevision: main
     path: apps/test-app-one
   destination:
